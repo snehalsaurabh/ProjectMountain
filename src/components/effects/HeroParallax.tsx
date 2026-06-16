@@ -96,8 +96,8 @@ export function HeroParallax({ imageSrc }: HeroParallaxProps) {
           sizes="100vw"
         />
       </div>
-      <div className="absolute inset-0 bg-gradient-to-r from-alpine-white via-alpine-white/70 to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-t from-alpine-white/30 via-transparent to-transparent" />
+      {/* <div className="absolute inset-0 bg-gradient-to-r from-alpine-white via-alpine-white/70 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-alpine-white/30 via-transparent to-transparent" /> */}
     </div>
   );
 }

@@ -36,7 +36,7 @@ function SocialIcon({ platform }: { platform: string }) {
 }
 
 export function HeroSection({ settings }: HeroSectionProps) {
-  const bgImage = "/images/design/background_light_1.png";
+  const bgImage = "/images/coolestphoto.png";
 
   return (
     <section
@@ -45,7 +45,7 @@ export function HeroSection({ settings }: HeroSectionProps) {
     >
       <HeroParallax imageSrc={bgImage} />
       <CloudLayer />
-      <FogLayer intensity="light" />
+      <FogLayer intensity="heavy"/>
 
       <div className="relative z-20 w-full px-6 pb-16 pt-32 md:px-12 md:pb-24 lg:px-20 lg:pl-28">
         <div className="mx-auto max-w-4xl">
@@ -63,7 +63,7 @@ export function HeroSection({ settings }: HeroSectionProps) {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.4 }}
-            className="font-display text-5xl leading-[1.05] text-slate-charcoal md:text-7xl lg:text-8xl"
+            className="font-display text-5xl leading-[1.05] text-alpine-white md:text-7xl lg:text-8xl"
           >
             {settings.heroHeadline}
             {settings.heroHeadlineLine2 && (
@@ -78,7 +78,7 @@ export function HeroSection({ settings }: HeroSectionProps) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.7 }}
-            className="mt-8 max-w-xl text-lg leading-relaxed text-mountain-blue md:text-xl"
+            className="mt-8 max-w-xl text-lg leading-relaxed text-alpine-white md:text-xl"
           >
             {settings.heroSubheadline}
           </motion.p>

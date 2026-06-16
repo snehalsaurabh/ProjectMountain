@@ -2,7 +2,7 @@ import type { SiteSettings } from "@/lib/content/types";
 
 export const siteSettings: SiteSettings = {
   siteName: "Shudhanshu Singh",
-  tagline: "Mountaineer & Expedition Leader",
+  tagline: "Climber | Artist | Outlaw",
   heroHeadline: "Beyond",
   heroHeadlineLine2: "Limits",
   heroSubheadline:
