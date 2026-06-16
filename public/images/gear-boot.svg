@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#0f1729" rx="20"/>
+  <path d="M120,280 L120,180 Q120,140 160,140 L240,140 Q280,140 280,180 L280,280 Q280,320 240,320 L160,320 Q120,320 120,280 Z" fill="#1c2f4a" stroke="#d4a853" stroke-width="2"/>
+  <path d="M120,240 L280,240" stroke="#d4a853" stroke-width="1" opacity="0.5"/>
+  <text x="200" y="370" text-anchor="middle" fill="#c8d0dc" font-size="12">Alpine Boot</text>
+</svg>

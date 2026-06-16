@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#152238"/>
+  <path d="M0,600 L0,400 L250,320 L400,380 L520,240 L650,320 L800,360 L800,600 Z" fill="#1c2f4a"/>
+  <path d="M490,240 L560,140 L630,240 Z" fill="#243b5c"/>
+  <text x="400" y="550" text-anchor="middle" fill="#d4a853" font-family="serif" font-size="18">Denali</text>
+</svg>

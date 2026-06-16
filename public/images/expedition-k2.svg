@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#0f1729"/>
+  <path d="M0,600 L0,380 L200,300 L350,360 L480,180 L580,260 L700,200 L800,280 L800,600 Z" fill="#1c2f4a"/>
+  <path d="M460,180 L520,60 L580,180 Z" fill="#2a1f18"/>
+  <text x="400" y="550" text-anchor="middle" fill="#d4a853" font-family="serif" font-size="18">K2</text>
+</svg>

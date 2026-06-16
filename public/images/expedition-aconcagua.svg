@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#0a0f1a"/>
+  <path d="M0,600 L0,420 L180,340 L350,400 L500,260 L620,340 L800,380 L800,600 Z" fill="#152238"/>
+  <path d="M470,260 L540,150 L610,260 Z" fill="#1c2f4a"/>
+  <text x="400" y="550" text-anchor="middle" fill="#d4a853" font-family="serif" font-size="18">Aconcagua</text>
+</svg>

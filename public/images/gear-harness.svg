@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#0f1729" rx="20"/>
+  <path d="M160,120 L240,120 L260,200 L200,280 L140,200 Z" fill="none" stroke="#d4a853" stroke-width="3"/>
+  <circle cx="200" cy="200" r="15" fill="#1c2f4a" stroke="#d4a853" stroke-width="2"/>
+  <text x="200" y="370" text-anchor="middle" fill="#c8d0dc" font-size="12">Harness</text>
+</svg>
