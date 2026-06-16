@@ -30,8 +30,9 @@ export function WindParticles() {
     const particles: Particle[] = [];
 
     const resize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+      const parent = canvas.parentElement;
+      canvas.width = parent?.clientWidth ?? window.innerWidth;
+      canvas.height = parent?.clientHeight ?? window.innerHeight;
     };
 
     const initParticles = () => {
@@ -59,7 +60,7 @@ export function WindParticles() {
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(245, 247, 250, ${p.opacity})`;
+        ctx.fillStyle = `rgba(201, 162, 77, ${p.opacity * 0.5})`;
         ctx.fill();
       });
 
@@ -70,14 +71,16 @@ export function WindParticles() {
     initParticles();
     animate();
 
-    window.addEventListener("resize", () => {
+    const handleResize = () => {
       resize();
       initParticles();
-    });
+    };
+
+    window.addEventListener("resize", handleResize);
 
     return () => {
       cancelAnimationFrame(animationId);
-      window.removeEventListener("resize", resize);
+      window.removeEventListener("resize", handleResize);
     };
   }, [reducedMotion]);
 
@@ -86,7 +89,7 @@ export function WindParticles() {
   return (
     <canvas
       ref={canvasRef}
-      className="pointer-events-none fixed inset-0 z-10 hidden md:block"
+      className="pointer-events-none absolute inset-0 z-10"
       aria-hidden="true"
     />
   );

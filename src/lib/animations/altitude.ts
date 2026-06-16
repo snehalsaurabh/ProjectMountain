@@ -1,25 +1,28 @@
-export interface CampStage {
+export interface AltitudeMarker {
   label: string;
+  shortLabel: string;
   minProgress: number;
   altitude: number;
 }
 
-export const CAMP_STAGES: CampStage[] = [
-  { label: "Base Camp", minProgress: 0, altitude: 0 },
-  { label: "Camp I", minProgress: 0.15, altitude: 1800 },
-  { label: "Camp II", minProgress: 0.3, altitude: 3600 },
-  { label: "Camp III", minProgress: 0.5, altitude: 5400 },
-  { label: "Camp IV", minProgress: 0.7, altitude: 7200 },
-  { label: "Death Zone", minProgress: 0.85, altitude: 8000 },
-  { label: "Summit", minProgress: 0.95, altitude: 8849 },
+export const ALTITUDE_MARKERS: AltitudeMarker[] = [
+  { label: "Base Camp", shortLabel: "0M", minProgress: 0, altitude: 0 },
+  { label: "2,000M", shortLabel: "2,000M", minProgress: 0.2, altitude: 2000 },
+  { label: "4,000M", shortLabel: "4,000M", minProgress: 0.4, altitude: 4000 },
+  { label: "6,000M", shortLabel: "6,000M", minProgress: 0.6, altitude: 6000 },
+  { label: "8,000M", shortLabel: "8,000M", minProgress: 0.8, altitude: 8000 },
+  { label: "Summit", shortLabel: "SUMMIT", minProgress: 0.95, altitude: 8849 },
 ];
+
+export const CAMP_STAGES = ALTITUDE_MARKERS;
 
 const MAX_ALTITUDE = 8849;
 
 export function getScrollProgress(): number {
   if (typeof window === "undefined") return 0;
 
-  const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const scrollHeight =
+    document.documentElement.scrollHeight - window.innerHeight;
   if (scrollHeight <= 0) return 0;
 
   return Math.min(1, Math.max(0, window.scrollY / scrollHeight));
@@ -30,9 +33,9 @@ export function progressToAltitude(progress: number): number {
 }
 
 export function progressToCamp(progress: number): string {
-  let current = CAMP_STAGES[0].label;
+  let current = ALTITUDE_MARKERS[0].label;
 
-  for (const stage of CAMP_STAGES) {
+  for (const stage of ALTITUDE_MARKERS) {
     if (progress >= stage.minProgress) {
       current = stage.label;
     }
@@ -47,17 +50,17 @@ export function progressToAtmosphere(progress: number): void {
   const root = document.documentElement;
   root.style.setProperty("--scroll-phase", String(progress));
 
-  const blue1 = lerpColor("#0a0f1a", "#1a1520", progress);
-  const blue2 = lerpColor("#152238", "#2a1f18", progress * 0.8);
-  const blue3 = lerpColor("#1c2f4a", "#3d2a14", progress);
-  const glow = progress > 0.75 ? (progress - 0.75) * 4 : 0;
+  const sky1 = lerpColor("#faf8f5", "#f8f0e4", progress);
+  const sky2 = lerpColor("#f5f0e8", "#f0e4d4", progress * 0.8);
+  const sky3 = lerpColor("#ede6da", "#e8d4b8", progress);
+  const glow = progress > 0.7 ? (progress - 0.7) * 3.33 : 0;
 
-  root.style.setProperty("--sky-color-1", blue1);
-  root.style.setProperty("--sky-color-2", blue2);
-  root.style.setProperty("--sky-color-3", blue3);
+  root.style.setProperty("--sky-color-1", sky1);
+  root.style.setProperty("--sky-color-2", sky2);
+  root.style.setProperty("--sky-color-3", sky3);
   root.style.setProperty(
     "--atmosphere-glow",
-    `rgba(212, 168, 83, ${glow * 0.25})`
+    `rgba(201, 162, 77, ${glow * 0.15})`
   );
 }
 

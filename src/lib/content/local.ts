@@ -1,6 +1,8 @@
 import { achievements } from "@/data/achievements";
 import { expeditions } from "@/data/expeditions";
 import { gear } from "@/data/gear";
+import { journeyChapters } from "@/data/journey-chapters";
+import { logbookEntries } from "@/data/logbook";
 import { siteSettings } from "@/data/site-settings";
 import { timeline } from "@/data/timeline";
 import type { ContentProvider } from "./provider";
@@ -20,6 +22,12 @@ export const localContentProvider: ContentProvider = {
   },
   async getTimeline() {
     return timeline;
+  },
+  async getJourneyChapters() {
+    return journeyChapters;
+  },
+  async getLogbookEntries() {
+    return logbookEntries;
   },
 };
 

@@ -29,13 +29,13 @@ export function CloudLayer() {
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
       <div
         ref={cloud1Ref}
-        className="absolute left-[10%] top-[15%] h-32 w-64 rounded-full bg-snow/5 blur-3xl"
+        className="absolute left-[10%] top-[15%] h-32 w-64 rounded-full bg-snow-white/40 blur-3xl"
       />
       <div
         ref={cloud2Ref}
-        className="absolute right-[15%] top-[25%] h-24 w-48 rounded-full bg-snow/4 blur-2xl"
+        className="absolute right-[15%] top-[25%] h-24 w-48 rounded-full bg-snow-white/30 blur-2xl"
       />
-      <div className="absolute left-[40%] top-[10%] h-20 w-40 rounded-full bg-snow/3 blur-2xl" />
+      <div className="absolute left-[40%] top-[10%] h-20 w-40 rounded-full bg-snow-white/25 blur-2xl" />
     </div>
   );
 }

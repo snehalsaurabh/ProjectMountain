@@ -1,28 +1,27 @@
 @import "tailwindcss";
 
 @theme {
-  --color-mountain-950: #0a0f1a;
-  --color-mountain-900: #0f1729;
-  --color-mountain-800: #152238;
-  --color-mountain-700: #1c2f4a;
-  --color-mountain-600: #243b5c;
-  --color-mountain-deep: #0a0f1a;
-  --color-snow: #f5f7fa;
-  --color-snow-muted: #c8d0dc;
-  --color-summit-gold: #d4a853;
-  --color-summit-gold-light: #e8c97a;
-  --color-summit-amber: #c4782a;
-  --color-fog: rgba(200, 215, 230, 0.08);
-  --font-display: var(--font-fraunces);
-  --font-sans: var(--font-dm-sans);
+  --color-alpine-white: #faf8f5;
+  --color-snow-white: #ffffff;
+  --color-slate-charcoal: #2c3440;
+  --color-mountain-blue: #3d4f5f;
+  --color-text-muted: #6b7a8a;
+  --color-expedition-gold: #c9a24d;
+  --color-expedition-gold-light: #d4b56a;
+  --color-sunrise-amber: #d4a574;
+  --color-border-light: #e8e4de;
+  --color-fog: rgba(250, 248, 245, 0.6);
+  --font-display: var(--font-cormorant);
+  --font-sans: var(--font-inter);
+  --font-handwritten: var(--font-caveat);
 }
 
 :root {
   --scroll-phase: 0;
-  --sky-color-1: #0a0f1a;
-  --sky-color-2: #152238;
-  --sky-color-3: #1c2f4a;
-  --atmosphere-glow: rgba(212, 168, 83, 0);
+  --sky-color-1: #faf8f5;
+  --sky-color-2: #f5f0e8;
+  --sky-color-3: #ede6da;
+  --atmosphere-glow: rgba(201, 162, 77, 0);
 }
 
 html {
@@ -42,7 +41,7 @@ body {
     var(--sky-color-2) 50%,
     var(--sky-color-3) 100%
   );
-  color: var(--color-snow);
+  color: var(--color-mountain-blue);
   font-family: var(--font-sans), system-ui, sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -50,17 +49,21 @@ body {
 }
 
 ::selection {
-  background: rgba(212, 168, 83, 0.3);
-  color: var(--color-snow);
+  background: rgba(201, 162, 77, 0.25);
+  color: var(--color-slate-charcoal);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-summit-gold);
+  outline: 2px solid var(--color-expedition-gold);
   outline-offset: 3px;
 }
 
 .font-display {
   font-family: var(--font-display), Georgia, serif;
+}
+
+.font-handwritten {
+  font-family: var(--font-handwritten), cursive;
 }
 
 .text-balance {
@@ -75,10 +78,12 @@ body {
   @apply space-y-6 md:space-y-8;
 }
 
-.glass-panel {
-  background: rgba(15, 23, 41, 0.6);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(245, 247, 250, 0.08);
+.eyebrow {
+  @apply text-xs font-medium uppercase tracking-[0.35em] text-expedition-gold;
+}
+
+.eyebrow::before {
+  content: "— ";
 }
 
 @media (prefers-reduced-motion: reduce) {

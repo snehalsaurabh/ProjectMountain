@@ -1,18 +1,25 @@
 import type { Metadata } from "next";
-import { Fraunces, DM_Sans } from "next/font/google";
+import { Cormorant_Garamond, Inter, Caveat } from "next/font/google";
 import { getContentProvider } from "@/lib/content/local";
 import { buildPersonJsonLd } from "@/lib/utils/seo";
 import "./globals.css";
 
-const fraunces = Fraunces({
+const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  variable: "--font-fraunces",
+  variable: "--font-cormorant",
+  display: "swap",
+  weight: ["400", "500", "600", "700"],
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
   display: "swap",
 });
 
-const dmSans = DM_Sans({
+const caveat = Caveat({
   subsets: ["latin"],
-  variable: "--font-dm-sans",
+  variable: "--font-caveat",
   display: "swap",
 });
 
@@ -47,16 +54,17 @@ export default function RootLayout({
   const jsonLd = buildPersonJsonLd(settings);
 
   return (
-    <html lang="en" className={`dark ${fraunces.variable} ${dmSans.variable}`}>
+    <html
+      lang="en"
+      className={`${cormorant.variable} ${inter.variable} ${caveat.variable}`}
+    >
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="antialiased">
-        {children}
-      </body>
+      <body className="antialiased">{children}</body>
     </html>
   );
 }

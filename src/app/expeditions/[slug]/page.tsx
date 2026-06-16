@@ -40,16 +40,16 @@ export default async function ExpeditionPage({ params }: ExpeditionPageProps) {
   if (!expedition) notFound();
 
   return (
-    <article className="min-h-screen bg-mountain-deep">
+    <article className="min-h-screen bg-alpine-white">
       <div className="section-padding mx-auto max-w-4xl">
         <Link
-          href="/#logbook"
-          className="mb-8 inline-block text-xs uppercase tracking-[0.2em] text-summit-gold hover:text-summit-gold-light"
+          href="/#expeditions"
+          className="mb-8 inline-block text-xs uppercase tracking-[0.2em] text-expedition-gold hover:text-expedition-gold-light"
         >
-          ← Back to Logbook
+          ← Back to Expeditions
         </Link>
 
-        <div className="relative mb-10 aspect-video overflow-hidden rounded-2xl">
+        <div className="relative mb-10 aspect-video overflow-hidden">
           <Image
             src={getImageUrl(expedition.coverImage)}
             alt={expedition.title}
@@ -60,23 +60,23 @@ export default async function ExpeditionPage({ params }: ExpeditionPageProps) {
           />
         </div>
 
-        <p className="text-xs uppercase tracking-[0.3em] text-summit-gold">
-          {expedition.region} · {expedition.dates}
+        <p className="text-xs uppercase tracking-[0.3em] text-expedition-gold">
+          {expedition.region} · {expedition.country} · {expedition.dates}
         </p>
-        <h1 className="mt-4 font-display text-4xl text-snow md:text-5xl">
+        <h1 className="mt-4 font-display text-4xl text-slate-charcoal md:text-5xl">
           {expedition.title}
         </h1>
-        <p className="mt-2 text-sm text-snow-muted">
-          {expedition.elevation.toLocaleString()}m
+        <p className="mt-2 text-sm text-text-muted">
+          {expedition.elevation.toLocaleString()}m · {expedition.difficulty} · {expedition.status}
         </p>
-        <p className="mt-8 text-lg leading-relaxed text-snow-muted">
+        <p className="mt-8 text-lg leading-relaxed text-mountain-blue">
           {expedition.story}
         </p>
 
         {expedition.gallery.length > 0 && (
           <div className="mt-12 grid gap-4 sm:grid-cols-2">
             {expedition.gallery.map((img, i) => (
-              <div key={i} className="relative aspect-video overflow-hidden rounded-xl">
+              <div key={i} className="relative aspect-video overflow-hidden">
                 <Image
                   src={getImageUrl(img)}
                   alt={`${expedition.title} gallery ${i + 1}`}

@@ -55,17 +55,20 @@ export function AnimatedCounter({ achievement, className }: AnimatedCounterProps
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       className={cn("text-center", className)}
     >
-      <p className="font-display text-5xl text-summit-gold md:text-6xl lg:text-7xl">
+      <p className="font-display text-4xl text-expedition-gold md:text-5xl lg:text-6xl">
         {formatted}
         {achievement.suffix && (
-          <span className="text-3xl text-summit-gold-light md:text-4xl">
+          <span className="text-2xl text-expedition-gold-light md:text-3xl">
             {achievement.suffix}
           </span>
         )}
       </p>
-      <p className="mt-3 text-sm uppercase tracking-[0.2em] text-snow-muted">
+      <p className="mt-2 text-sm uppercase tracking-[0.2em] text-slate-charcoal">
         {achievement.label}
       </p>
+      {achievement.description && (
+        <p className="mt-1 text-xs text-text-muted">{achievement.description}</p>
+      )}
     </motion.div>
   );
 }

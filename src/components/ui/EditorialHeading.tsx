@@ -6,6 +6,7 @@ interface EditorialHeadingProps {
   title: string;
   subtitle?: string;
   align?: "left" | "center";
+  size?: "default" | "hero" | "large";
   className?: string;
 }
 
@@ -15,6 +16,7 @@ export function EditorialHeading({
   title,
   subtitle,
   align = "left",
+  size = "default",
   className,
 }: EditorialHeadingProps) {
   return (
@@ -25,19 +27,25 @@ export function EditorialHeading({
         className
       )}
     >
-      {eyebrow && (
-        <p className="text-xs font-medium uppercase tracking-[0.3em] text-summit-gold">
-          {eyebrow}
-        </p>
-      )}
+      {eyebrow && <p className="eyebrow">{eyebrow}</p>}
       <h2
         id={id}
-        className="font-display text-4xl leading-tight text-snow md:text-5xl lg:text-6xl"
+        className={cn(
+          "font-display leading-[1.05] text-slate-charcoal",
+          size === "default" && "text-4xl md:text-5xl lg:text-6xl",
+          size === "large" && "text-5xl md:text-6xl lg:text-7xl",
+          size === "hero" && "text-5xl md:text-7xl lg:text-8xl"
+        )}
       >
         {title}
       </h2>
       {subtitle && (
-        <p className="max-w-2xl text-lg leading-relaxed text-snow-muted md:text-xl">
+        <p
+          className={cn(
+            "max-w-2xl text-lg leading-relaxed text-mountain-blue md:text-xl",
+            align === "center" && "mx-auto"
+          )}
+        >
           {subtitle}
         </p>
       )}

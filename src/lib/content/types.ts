@@ -8,8 +8,12 @@ export interface Expedition {
   slug: string;
   title: string;
   region: string;
+  country: string;
   dates: string;
   elevation: number;
+  difficulty: string;
+  status: string;
+  type: "summit" | "trek" | "winter";
   excerpt: string;
   story: string;
   coverImage: string;
@@ -21,6 +25,12 @@ export interface Achievement {
   label: string;
   value: number;
   suffix?: string;
+  description?: string;
+}
+
+export interface GearSpec {
+  label: string;
+  value: string;
 }
 
 export interface Gear {
@@ -30,6 +40,8 @@ export interface Gear {
   category: string;
   description: string;
   image: string;
+  detailImages: string[];
+  specs: GearSpec[];
   trustNote: string;
 }
 
@@ -40,14 +52,40 @@ export interface TimelineMilestone {
   description: string;
 }
 
+export interface JourneyChapter {
+  index: number;
+  title: string;
+  subheading: string;
+  body: string;
+  image: string;
+  imagePosition: "left" | "right";
+}
+
+export interface LogbookEntry {
+  slug: string;
+  title: string;
+  date: string;
+  excerpt: string;
+  body: string;
+  image: string;
+  handwrittenNote?: string;
+}
+
 export interface SiteSettings {
   siteName: string;
   tagline: string;
   heroHeadline: string;
+  heroHeadlineLine2?: string;
   heroSubheadline: string;
+  journeyIntro: string;
+  journeyQuote: string;
   baseCampIntro: string;
   baseCampPortrait: string;
   summitStatement: string;
   contactEmail: string;
+  contactLocation: string;
+  contactAvailability: string;
+  pressEmail: string;
+  instagramHandle: string;
   social: SocialLink[];
 }

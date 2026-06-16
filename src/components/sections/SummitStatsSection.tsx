@@ -17,12 +17,12 @@ export function SummitStatsSection({ achievements }: SummitStatsSectionProps) {
           id="stats-heading"
           eyebrow="By the Numbers"
           title="Summit Statistics"
-          subtitle="Measured in meters climbed, teams led, and years above the clouds."
+          subtitle="Measured in meters climbed, countries explored, and years above the clouds."
           align="center"
           className="mb-20"
         />
 
-        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-16 sm:grid-cols-2 lg:grid-cols-3">
           {achievements.map((achievement) => (
             <AnimatedCounter
               key={achievement.label}

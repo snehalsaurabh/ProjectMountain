@@ -1,17 +1,23 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Image from "next/image";
+import Link from "next/link";
 import type { SiteSettings } from "@/lib/content/types";
+import { SectionHero } from "@/components/ui/SectionHero";
 import { SectionShell } from "@/components/ui/SectionShell";
-import { EditorialHeading } from "@/components/ui/EditorialHeading";
-import { GlassPanel } from "@/components/ui/GlassPanel";
+import { CtaButton } from "@/components/ui/CtaButton";
 
 interface ContactSectionProps {
   settings: SiteSettings;
 }
 
+const inputClass =
+  "w-full rounded-none border border-border-light bg-transparent px-4 py-3 text-slate-charcoal placeholder:text-text-muted/60 focus:border-expedition-gold focus:outline-none";
+
 export function ContactSection({ settings }: ContactSectionProps) {
   const [submitted, setSubmitted] = useState(false);
+  const bgImage = "/images/design/contact_page.png";
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -19,96 +25,168 @@ export function ContactSection({ settings }: ContactSectionProps) {
     const data = new FormData(form);
     const name = data.get("name") as string;
     const email = data.get("email") as string;
+    const subject = data.get("subject") as string;
     const message = data.get("message") as string;
 
-    const subject = encodeURIComponent(`Expedition Inquiry from ${name}`);
+    const mailSubject = encodeURIComponent(subject || `Inquiry from ${name}`);
     const body = encodeURIComponent(
       `Name: ${name}\nEmail: ${email}\n\n${message}`
     );
-    window.location.href = `mailto:${settings.contactEmail}?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:${settings.contactEmail}?subject=${mailSubject}&body=${body}`;
     setSubmitted(true);
   };
 
   return (
-    <SectionShell id="contact" ariaLabelledBy="contact-heading">
-      <div className="mx-auto grid max-w-7xl gap-16 lg:grid-cols-2 lg:gap-24">
-        <EditorialHeading
-          id="contact-heading"
-          eyebrow="Get in Touch"
-          title="Plan Your Next Ascent"
-          subtitle="Whether you're organizing an expedition, seeking a keynote speaker, or looking for mentorship — I'd like to hear from you."
-        />
+    <>
+      <SectionHero imageSrc={bgImage} minHeight="min-h-[70vh]">
+        <div className="mx-auto w-full max-w-7xl pb-8">
+          <p className="eyebrow mb-6">Contact</p>
+          <h2 className="max-w-2xl font-display text-4xl text-slate-charcoal md:text-6xl lg:text-7xl">
+            Let&apos;s create the next great journey.
+          </h2>
+          <p className="mt-6 max-w-xl text-lg text-mountain-blue">
+            Whether you&apos;re planning an expedition, seeking a speaker, or
+            exploring a collaboration — I&apos;d love to hear from you.
+          </p>
+          <div className="mt-8">
+            <CtaButton href="#contact-form" variant="text">
+              Get in touch
+            </CtaButton>
+          </div>
+        </div>
+      </SectionHero>
 
-        <GlassPanel>
-          {submitted ? (
-            <p className="text-center text-lg text-summit-gold">
-              Your email client should open shortly. Thank you for reaching out.
-            </p>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div>
-                <label htmlFor="name" className="mb-2 block text-xs uppercase tracking-[0.2em] text-snow-muted">
-                  Name
+      <SectionShell id="contact" ariaLabelledBy="contact-heading">
+        <div
+          id="contact-form"
+          className="mx-auto grid max-w-7xl gap-16 lg:grid-cols-2 lg:gap-24"
+        >
+          <div>
+            <h3
+              id="contact-heading"
+              className="mb-8 font-display text-3xl text-slate-charcoal"
+            >
+              How can I help?
+            </h3>
+            {submitted ? (
+              <p className="text-lg text-expedition-gold">
+                Your email client should open shortly. Thank you for reaching out.
+              </p>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div>
+                  <label htmlFor="name" className="mb-2 block text-xs uppercase tracking-[0.2em] text-text-muted">
+                    Your Name
+                  </label>
+                  <input id="name" name="name" type="text" required className={inputClass} placeholder="Your name" />
+                </div>
+                <div>
+                  <label htmlFor="email" className="mb-2 block text-xs uppercase tracking-[0.2em] text-text-muted">
+                    Email Address
+                  </label>
+                  <input id="email" name="email" type="email" required className={inputClass} placeholder="you@example.com" />
+                </div>
+                <div>
+                  <label htmlFor="subject" className="mb-2 block text-xs uppercase tracking-[0.2em] text-text-muted">
+                    Subject
+                  </label>
+                  <input id="subject" name="subject" type="text" className={inputClass} placeholder="Expedition inquiry" />
+                </div>
+                <div>
+                  <label htmlFor="message" className="mb-2 block text-xs uppercase tracking-[0.2em] text-text-muted">
+                    Your Message
+                  </label>
+                  <textarea id="message" name="message" required rows={5} className={`${inputClass} resize-none`} placeholder="Tell me about your project..." />
+                </div>
+                <label className="flex items-center gap-3 text-sm text-mountain-blue">
+                  <input type="checkbox" name="newsletter" className="accent-expedition-gold" />
+                  Send me stories from the mountains
                 </label>
-                <input
-                  id="name"
-                  name="name"
-                  type="text"
-                  required
-                  className="w-full rounded-lg border border-snow/10 bg-mountain-950/50 px-4 py-3 text-snow placeholder:text-snow-muted/50 focus:border-summit-gold/40 focus:outline-none"
-                  placeholder="Your name"
-                />
-              </div>
-              <div>
-                <label htmlFor="email" className="mb-2 block text-xs uppercase tracking-[0.2em] text-snow-muted">
-                  Email
-                </label>
-                <input
-                  id="email"
-                  name="email"
-                  type="email"
-                  required
-                  className="w-full rounded-lg border border-snow/10 bg-mountain-950/50 px-4 py-3 text-snow placeholder:text-snow-muted/50 focus:border-summit-gold/40 focus:outline-none"
-                  placeholder="you@example.com"
-                />
-              </div>
-              <div>
-                <label htmlFor="message" className="mb-2 block text-xs uppercase tracking-[0.2em] text-snow-muted">
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  required
-                  rows={5}
-                  className="w-full resize-none rounded-lg border border-snow/10 bg-mountain-950/50 px-4 py-3 text-snow placeholder:text-snow-muted/50 focus:border-summit-gold/40 focus:outline-none"
-                  placeholder="Tell me about your expedition..."
-                />
-              </div>
-              <button
-                type="submit"
-                className="w-full border border-summit-gold/60 bg-summit-gold/10 px-8 py-4 text-sm font-medium uppercase tracking-[0.2em] text-summit-gold transition-all hover:border-summit-gold hover:bg-summit-gold/20"
-              >
-                Send Message
-              </button>
-            </form>
-          )}
-        </GlassPanel>
-      </div>
+                <button
+                  type="submit"
+                  className="inline-flex items-center gap-3 bg-expedition-gold px-8 py-4 text-sm font-medium uppercase tracking-[0.2em] text-snow-white transition-colors hover:bg-expedition-gold-light"
+                >
+                  Send Message
+                  <span aria-hidden="true">→</span>
+                </button>
+              </form>
+            )}
+          </div>
 
-      <div className="mx-auto mt-20 flex max-w-7xl flex-wrap items-center justify-center gap-8 border-t border-snow/5 pt-12">
-        {settings.social.map((link) => (
-          <a
-            key={link.platform}
-            href={link.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-xs uppercase tracking-[0.2em] text-snow-muted transition-colors hover:text-summit-gold"
-          >
-            {link.label}
-          </a>
-        ))}
+          <div>
+            <h3 className="mb-8 font-display text-3xl text-slate-charcoal">
+              I&apos;m always open to meaningful conversations.
+            </h3>
+            <ul className="space-y-8">
+              <li>
+                <p className="text-xs uppercase tracking-[0.2em] text-expedition-gold">Email</p>
+                <a href={`mailto:${settings.contactEmail}`} className="mt-2 block text-mountain-blue hover:text-expedition-gold">
+                  {settings.contactEmail}
+                </a>
+              </li>
+              <li>
+                <p className="text-xs uppercase tracking-[0.2em] text-expedition-gold">Based In</p>
+                <p className="mt-2 text-mountain-blue">{settings.contactLocation}</p>
+              </li>
+              <li>
+                <p className="text-xs uppercase tracking-[0.2em] text-expedition-gold">Available For</p>
+                <p className="mt-2 text-mountain-blue">{settings.contactAvailability}</p>
+              </li>
+              <li>
+                <p className="text-xs uppercase tracking-[0.2em] text-expedition-gold">Follow My Journey</p>
+                <Link
+                  href={settings.social[0]?.url ?? "#"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 block text-mountain-blue hover:text-expedition-gold"
+                >
+                  {settings.instagramHandle}
+                </Link>
+              </li>
+              <li>
+                <p className="text-xs uppercase tracking-[0.2em] text-expedition-gold">Media & Press</p>
+                <a href={`mailto:${settings.pressEmail}`} className="mt-2 block text-mountain-blue hover:text-expedition-gold">
+                  {settings.pressEmail}
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </SectionShell>
+
+      <div className="grid lg:grid-cols-2">
+        <div className="flex flex-col justify-center section-padding">
+          <h3 className="font-display text-3xl text-slate-charcoal md:text-4xl">
+            Stories from the mountains, straight to your inbox.
+          </h3>
+          <p className="mt-4 text-mountain-blue">
+            Expedition updates, field notes, and lessons from the ascent — delivered occasionally, never spam.
+          </p>
+          <form className="mt-8 flex" onSubmit={(e) => e.preventDefault()}>
+            <input
+              type="email"
+              placeholder="Your email"
+              className="flex-1 border border-border-light bg-transparent px-4 py-3 text-slate-charcoal focus:border-expedition-gold focus:outline-none"
+            />
+            <button
+              type="submit"
+              className="bg-expedition-gold px-6 text-snow-white transition-colors hover:bg-expedition-gold-light"
+              aria-label="Subscribe"
+            >
+              →
+            </button>
+          </form>
+        </div>
+        <div className="relative min-h-[300px] lg:min-h-[400px]">
+          <Image
+            src={bgImage}
+            alt=""
+            fill
+            className="object-cover"
+            sizes="(max-width: 1024px) 100vw, 50vw"
+          />
+        </div>
       </div>
-    </SectionShell>
+    </>
   );
 }
