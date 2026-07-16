@@ -38,17 +38,17 @@ export function ContactSection({ settings }: ContactSectionProps) {
 
   return (
     <>
-      <SectionHero imageSrc={bgImage} minHeight="min-h-[70vh]">
-        <div className="mx-auto w-full max-w-7xl pb-8">
-          <p className="eyebrow mb-6">Contact</p>
-          <h2 className="max-w-2xl font-display text-4xl text-slate-charcoal md:text-6xl lg:text-7xl">
+      <SectionHero imageSrc={bgImage} minHeight="min-h-[48vh]">
+        <div className="w-full max-w-2xl pb-4 md:max-w-3xl md:pb-8">
+          <p className="eyebrow mb-4 sm:mb-6">Contact</p>
+          <h2 className="max-w-2xl font-display text-3xl text-slate-charcoal sm:text-4xl md:text-6xl lg:text-7xl">
             Let&apos;s create the next great journey.
           </h2>
-          <p className="mt-6 max-w-xl text-lg text-mountain-blue">
+          <p className="mt-4 max-w-xl text-base text-mountain-blue sm:mt-6 sm:text-lg">
             Whether you&apos;re planning an expedition, seeking a speaker, or
             exploring a collaboration — I&apos;d love to hear from you.
           </p>
-          <div className="mt-8">
+          <div className="mt-6 sm:mt-8">
             <CtaButton href="#contact-form" variant="text">
               Get in touch
             </CtaButton>
@@ -59,12 +59,13 @@ export function ContactSection({ settings }: ContactSectionProps) {
       <SectionShell id="contact" ariaLabelledBy="contact-heading">
         <div
           id="contact-form"
-          className="mx-auto grid max-w-7xl gap-16 lg:grid-cols-2 lg:gap-24"
+          className="mx-auto grid max-w-7xl gap-12 sm:gap-16 lg:grid-cols-2 lg:gap-24"
         >
           <div>
+            <p className="eyebrow mb-3">Send a message</p>
             <h3
               id="contact-heading"
-              className="mb-8 font-display text-3xl text-slate-charcoal"
+              className="mb-6 font-display text-2xl text-slate-charcoal sm:mb-8 sm:text-3xl"
             >
               How can I help?
             </h3>
@@ -104,7 +105,7 @@ export function ContactSection({ settings }: ContactSectionProps) {
                 </label>
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-3 bg-expedition-gold px-8 py-4 text-sm font-medium uppercase tracking-[0.2em] text-snow-white transition-colors hover:bg-expedition-gold-light"
+                  className="inline-flex items-center gap-2 bg-expedition-gold px-6 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-snow-white transition-colors hover:bg-expedition-gold-light sm:gap-3 sm:px-8 sm:py-4 sm:text-sm"
                 >
                   Send Message
                   <span aria-hidden="true">→</span>
@@ -114,10 +115,11 @@ export function ContactSection({ settings }: ContactSectionProps) {
           </div>
 
           <div>
-            <h3 className="mb-8 font-display text-3xl text-slate-charcoal">
+            <p className="eyebrow mb-3">Let&apos;s connect</p>
+            <h3 className="mb-6 font-display text-2xl text-slate-charcoal sm:mb-8 sm:text-3xl">
               I&apos;m always open to meaningful conversations.
             </h3>
-            <ul className="space-y-8">
+            <ul className="space-y-6 sm:space-y-8">
               <li>
                 <p className="text-xs uppercase tracking-[0.2em] text-expedition-gold">Email</p>
                 <a href={`mailto:${settings.contactEmail}`} className="mt-2 block text-mountain-blue hover:text-expedition-gold">
@@ -156,28 +158,29 @@ export function ContactSection({ settings }: ContactSectionProps) {
 
       <div className="grid lg:grid-cols-2">
         <div className="flex flex-col justify-center section-padding">
-          <h3 className="font-display text-3xl text-slate-charcoal md:text-4xl">
+          <p className="eyebrow mb-3">Stay in the loop</p>
+          <h3 className="font-display text-2xl text-slate-charcoal sm:text-3xl md:text-4xl">
             Stories from the mountains, straight to your inbox.
           </h3>
-          <p className="mt-4 text-mountain-blue">
+          <p className="mt-4 text-sm text-mountain-blue sm:text-base">
             Expedition updates, field notes, and lessons from the ascent — delivered occasionally, never spam.
           </p>
-          <form className="mt-8 flex" onSubmit={(e) => e.preventDefault()}>
+          <form className="mt-6 flex sm:mt-8" onSubmit={(e) => e.preventDefault()}>
             <input
               type="email"
               placeholder="Your email"
-              className="flex-1 border border-border-light bg-transparent px-4 py-3 text-slate-charcoal focus:border-expedition-gold focus:outline-none"
+              className="min-w-0 flex-1 border border-border-light bg-transparent px-4 py-3 text-slate-charcoal focus:border-expedition-gold focus:outline-none"
             />
             <button
               type="submit"
-              className="bg-expedition-gold px-6 text-snow-white transition-colors hover:bg-expedition-gold-light"
+              className="shrink-0 bg-expedition-gold px-5 text-snow-white transition-colors hover:bg-expedition-gold-light sm:px-6"
               aria-label="Subscribe"
             >
               →
             </button>
           </form>
         </div>
-        <div className="relative min-h-[300px] lg:min-h-[400px]">
+        <div className="relative min-h-[220px] sm:min-h-[300px] lg:min-h-[400px]">
           <Image
             src={bgImage}
             alt=""

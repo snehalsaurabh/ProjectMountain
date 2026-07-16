@@ -22,15 +22,15 @@ export function ExpeditionsSection({
 
   return (
     <>
-      <SectionHero imageSrc={bgImage} minHeight="min-h-[75vh]">
-        <div className="mx-auto w-full max-w-7xl pb-8">
+      <SectionHero imageSrc={bgImage} minHeight="min-h-[50vh]">
+        <div className="w-full max-w-2xl pb-4 md:max-w-3xl md:pb-8">
           <EditorialHeading
             eyebrow="Expeditions"
             title="The places that shaped the journey."
             subtitle="Each expedition is a chapter — written in ice, rock, and the thin air above 6,000 meters."
             size="large"
           />
-          <div className="mt-8">
+          <div className="mt-6 sm:mt-8">
             <CtaButton href="#expeditions-list" variant="text">
               Explore all expeditions
             </CtaButton>
@@ -38,8 +38,8 @@ export function ExpeditionsSection({
         </div>
       </SectionHero>
 
-      <div className="border-y border-border-light bg-snow-white/50 py-12">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 px-6 md:grid-cols-4 md:px-12 lg:px-20">
+      <div className="border-y border-border-light bg-snow-white/50 py-8 sm:py-10 md:py-12">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-5 sm:gap-8 sm:px-8 md:grid-cols-4 md:px-12 lg:px-20">
           {statsBar.map((stat) => (
             <AnimatedCounter key={stat.label} achievement={stat} />
           ))}
@@ -58,7 +58,7 @@ export function ExpeditionsSection({
         </div>
       </SectionShell>
 
-      <div className="relative overflow-hidden py-24">
+      <div className="relative overflow-hidden py-16 sm:py-20">
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: `url(${bgImage})` }}

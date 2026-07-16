@@ -6,7 +6,6 @@ import {
   progressToAtmosphere,
   progressToCamp,
 } from "@/lib/animations/altitude";
-import { gsap, registerGsapPlugins } from "@/lib/animations/gsap";
 import { useReducedMotion } from "./useReducedMotion";
 
 export interface ScrollNarrativeState {
@@ -28,12 +27,13 @@ function notifyListeners() {
 }
 
 function updateState(progress: number) {
+  const clamped = Math.min(1, Math.max(0, progress));
   currentState = {
-    progress,
-    altitude: progressToAltitude(progress),
-    camp: progressToCamp(progress),
+    progress: clamped,
+    altitude: progressToAltitude(clamped),
+    camp: progressToCamp(clamped),
   };
-  progressToAtmosphere(progress);
+  progressToAtmosphere(clamped);
   notifyListeners();
 }
 
@@ -54,46 +54,41 @@ export function useScrollNarrativeState(): ScrollNarrativeState {
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }
 
+function readScrollProgress(): number {
+  const scrollHeight =
+    document.documentElement.scrollHeight - window.innerHeight;
+  if (scrollHeight <= 0) return 0;
+  return Math.min(1, Math.max(0, window.scrollY / scrollHeight));
+}
+
+/** Drives altitude from page scroll. Uses native scroll for reliable updates. */
 export function ScrollNarrativeController() {
   const reducedMotion = useReducedMotion();
 
   useEffect(() => {
-    registerGsapPlugins();
+    let frame = 0;
 
-    const handleScroll = () => {
-      const scrollHeight =
-        document.documentElement.scrollHeight - window.innerHeight;
-      const progress =
-        scrollHeight <= 0
-          ? 0
-          : Math.min(1, Math.max(0, window.scrollY / scrollHeight));
-      updateState(progress);
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        updateState(readScrollProgress());
+      });
     };
 
-    if (reducedMotion) {
-      handleScroll();
-      window.addEventListener("scroll", handleScroll, { passive: true });
-      return () => window.removeEventListener("scroll", handleScroll);
-    }
+    updateState(readScrollProgress());
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
 
-    const ctx = gsap.context(() => {
-      gsap.to(
-        {},
-        {
-          scrollTrigger: {
-            trigger: document.body,
-            start: "top top",
-            end: "bottom bottom",
-            scrub: 0.3,
-            onUpdate: (self) => updateState(self.progress),
-          },
-        }
-      );
-    });
+    // Recalculate when layout height changes (images, fonts)
+    const ro = new ResizeObserver(onScroll);
+    ro.observe(document.documentElement);
 
-    handleScroll();
-
-    return () => ctx.revert();
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      ro.disconnect();
+    };
   }, [reducedMotion]);
 
   return null;

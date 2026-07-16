@@ -43,25 +43,25 @@ export function PageShell({ settings, children }: PageShellProps) {
       <ScrollNarrativeController />
       <SiteHeader siteName={settings.siteName} tagline={settings.tagline} />
       <AltitudeMeter />
-      <main id="main-content" className="md:pl-14 lg:pl-20">{children}</main>
-      <footer className="border-t border-border-light bg-alpine-white px-6 py-12 md:px-12 lg:px-20">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-8 md:flex-row">
-          <div className="flex items-center gap-3">
+      <main id="main-content">{children}</main>
+      <footer className="border-t border-border-light bg-alpine-white px-5 py-10 sm:px-8 sm:py-12 md:px-12 lg:px-20">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-8 text-center md:flex-row md:text-left">
+          <div className="flex flex-col items-center gap-3 sm:flex-row">
             <SiteLogo className="h-6 w-6 text-expedition-gold" />
             <p className="text-xs text-text-muted">
               &copy; {new Date().getFullYear()} {settings.siteName}. All rights reserved.
             </p>
           </div>
 
-          <div className="flex items-center gap-6 text-xs text-text-muted">
+          <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-text-muted sm:gap-6">
             <Link href="#" className="hover:text-expedition-gold">
               Privacy Policy
             </Link>
-            <span className="text-border-light">|</span>
+            <span className="hidden text-border-light sm:inline">|</span>
             <Link href="#" className="hover:text-expedition-gold">
               Terms
             </Link>
-            <span className="text-border-light">|</span>
+            <span className="hidden text-border-light sm:inline">|</span>
             <Link href="#" className="hover:text-expedition-gold">
               Media Kit
             </Link>

@@ -71,7 +71,24 @@ body {
 }
 
 .section-padding {
-  @apply px-6 py-20 md:px-12 md:py-28 lg:px-20 lg:py-36;
+  @apply px-5 py-12 sm:px-8 sm:py-16 md:px-12 md:py-20 lg:px-20 lg:py-24 xl:px-28;
+}
+
+/* Reserve left gutter for the fixed altitude rail after leaving the landing hero */
+html[data-altitude-side="left"] #main-content {
+  padding-left: 0;
+}
+
+@media (min-width: 768px) {
+  html[data-altitude-side="left"] #main-content {
+    padding-left: 7.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  html[data-altitude-side="left"] #main-content {
+    padding-left: 8.5rem;
+  }
 }
 
 .editorial-spacing {

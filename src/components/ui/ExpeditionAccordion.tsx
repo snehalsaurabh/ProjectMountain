@@ -40,16 +40,16 @@ export function ExpeditionAccordion({ expeditions }: ExpeditionAccordionProps) {
 
   return (
     <div>
-      <div className="mb-8 flex flex-wrap items-center gap-4">
+      <div className="-mx-1 mb-6 flex gap-1 overflow-x-auto px-1 pb-2 sm:mb-8 sm:flex-wrap sm:gap-4 sm:overflow-visible sm:pb-0">
         {filters.map((f) => (
           <button
             key={f.key}
             type="button"
             onClick={() => setFilter(f.key)}
             className={cn(
-              "text-xs uppercase tracking-[0.2em] transition-colors",
+              "shrink-0 px-3 py-1.5 text-xs uppercase tracking-[0.2em] transition-colors",
               filter === f.key
-                ? "text-expedition-gold"
+                ? "border-b border-expedition-gold text-expedition-gold"
                 : "text-text-muted hover:text-slate-charcoal"
             )}
           >
@@ -71,21 +71,21 @@ export function ExpeditionAccordion({ expeditions }: ExpeditionAccordionProps) {
                 }
                 onMouseEnter={() => setHoveredSlug(expedition.slug)}
                 onMouseLeave={() => setHoveredSlug(null)}
-                className="group flex w-full items-center gap-6 py-6 text-left transition-colors hover:bg-alpine-white/50"
+                className="group flex w-full items-center gap-3 py-4 text-left transition-colors hover:bg-alpine-white/50 sm:gap-6 sm:py-6"
                 aria-expanded={isExpanded}
               >
-                <span className="w-8 font-display text-2xl text-expedition-gold">
+                <span className="w-7 shrink-0 font-display text-xl text-expedition-gold sm:w-8 sm:text-2xl">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <div className="flex-1">
-                  <h3 className="font-display text-2xl text-slate-charcoal md:text-3xl">
+                <div className="min-w-0 flex-1">
+                  <h3 className="font-display text-xl text-slate-charcoal sm:text-2xl md:text-3xl">
                     {expedition.title}
                   </h3>
-                  <p className="mt-1 text-sm text-text-muted">
+                  <p className="mt-1 text-xs text-text-muted sm:text-sm">
                     {expedition.elevation.toLocaleString()} M · {expedition.country}
                   </p>
                 </div>
-                <div className="relative hidden h-16 w-32 overflow-hidden md:block">
+                <div className="relative hidden h-16 w-32 shrink-0 overflow-hidden md:block">
                   <Image
                     src={getImageUrl(expedition.coverImage)}
                     alt=""
@@ -94,7 +94,7 @@ export function ExpeditionAccordion({ expeditions }: ExpeditionAccordionProps) {
                     sizes="128px"
                   />
                 </div>
-                <span className="text-2xl text-text-muted transition-transform group-hover:rotate-45">
+                <span className="shrink-0 text-xl text-text-muted transition-transform group-hover:rotate-45 sm:text-2xl">
                   {isExpanded ? "−" : "+"}
                 </span>
               </button>
@@ -108,8 +108,8 @@ export function ExpeditionAccordion({ expeditions }: ExpeditionAccordionProps) {
                     transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                     className="overflow-hidden"
                   >
-                    <div className="pb-8 pl-14 pr-4">
-                      <div className="relative mb-6 aspect-[21/9] overflow-hidden">
+                    <div className="pb-6 pl-0 pr-0 sm:pb-8 sm:pl-14 sm:pr-4">
+                      <div className="relative mb-5 aspect-[16/9] overflow-hidden sm:mb-6 sm:aspect-[21/9]">
                         <Image
                           src={getImageUrl(
                             previewImage ?? expedition.coverImage
@@ -119,19 +119,19 @@ export function ExpeditionAccordion({ expeditions }: ExpeditionAccordionProps) {
                           className="object-cover"
                           sizes="(max-width: 768px) 100vw, 80vw"
                         />
-                        <div className="absolute inset-0 flex items-center justify-center bg-slate-charcoal/20 opacity-0 transition-opacity hover:opacity-100">
+                        <div className="absolute inset-0 flex items-center justify-center bg-slate-charcoal/20">
                           <Link
                             href={`/expeditions/${expedition.slug}`}
-                            className="rounded-full bg-snow-white/90 px-6 py-3 text-xs uppercase tracking-[0.2em] text-slate-charcoal"
+                            className="rounded-full bg-snow-white/90 px-5 py-2.5 text-[10px] uppercase tracking-[0.2em] text-slate-charcoal sm:px-6 sm:py-3 sm:text-xs"
                           >
                             View Expedition
                           </Link>
                         </div>
                       </div>
-                      <p className="max-w-3xl leading-relaxed text-mountain-blue">
+                      <p className="max-w-3xl text-sm leading-relaxed text-mountain-blue sm:text-base">
                         {expedition.story}
                       </p>
-                      <div className="mt-4 flex flex-wrap gap-6 text-xs uppercase tracking-[0.2em] text-text-muted">
+                      <div className="mt-4 flex flex-wrap gap-3 text-[10px] uppercase tracking-[0.2em] text-text-muted sm:gap-6 sm:text-xs">
                         <span>{expedition.dates}</span>
                         <span>{expedition.type}</span>
                         <span>{expedition.status}</span>

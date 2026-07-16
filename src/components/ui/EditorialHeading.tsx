@@ -32,9 +32,9 @@ export function EditorialHeading({
         id={id}
         className={cn(
           "font-display leading-[1.05] text-slate-charcoal",
-          size === "default" && "text-4xl md:text-5xl lg:text-6xl",
-          size === "large" && "text-5xl md:text-6xl lg:text-7xl",
-          size === "hero" && "text-5xl md:text-7xl lg:text-8xl"
+          size === "default" && "text-3xl md:text-5xl lg:text-6xl",
+          size === "large" && "text-3xl sm:text-4xl md:text-6xl lg:text-7xl",
+          size === "hero" && "text-4xl sm:text-5xl md:text-7xl lg:text-8xl"
         )}
       >
         {title}
@@ -42,7 +42,7 @@ export function EditorialHeading({
       {subtitle && (
         <p
           className={cn(
-            "max-w-2xl text-lg leading-relaxed text-mountain-blue md:text-xl",
+            "max-w-2xl text-base leading-relaxed text-mountain-blue sm:text-lg md:text-xl",
             align === "center" && "mx-auto"
           )}
         >

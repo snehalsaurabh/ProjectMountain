@@ -20,15 +20,15 @@ export function JourneySection({ settings, chapters }: JourneySectionProps) {
 
   return (
     <>
-      <SectionHero imageSrc={bgImage} minHeight="min-h-[80vh]">
-        <div className="mx-auto w-full max-w-7xl pb-8">
+      <SectionHero imageSrc={bgImage} minHeight="min-h-[52vh]">
+        <div className="w-full max-w-2xl pb-4 md:max-w-3xl md:pb-8">
           <EditorialHeading
             eyebrow="The Journey"
             title="Every step has shaped the ascent."
             subtitle={settings.journeyIntro}
             size="large"
           />
-          <div className="mt-8">
+          <div className="mt-6 sm:mt-8">
             <CtaButton href="#journey-chapters" variant="text">
               Explore the story
             </CtaButton>
@@ -40,11 +40,11 @@ export function JourneySection({ settings, chapters }: JourneySectionProps) {
         <div id="journey-chapters" className="mx-auto max-w-7xl">
           <div className="relative">
             <div
-              className="absolute left-0 top-0 hidden h-full w-px bg-border-light md:left-8 md:block"
+              className="absolute left-0 top-0 hidden h-full w-px bg-border-light lg:left-4 lg:block xl:left-8"
               aria-hidden="true"
             />
 
-            <div className="space-y-24 md:space-y-32">
+            <div className="space-y-12 sm:space-y-16 md:space-y-20 lg:space-y-24">
               {chapters.map((chapter, index) => (
                 <motion.article
                   key={chapter.index}
@@ -53,14 +53,10 @@ export function JourneySection({ settings, chapters }: JourneySectionProps) {
                   viewport={{ once: true, margin: "-10%" }}
                   variants={variants}
                   transition={{ delay: index * 0.05 }}
-                  className={`relative grid items-center gap-12 lg:grid-cols-2 lg:gap-20 ${
-                    chapter.imagePosition === "left" ? "" : ""
-                  }`}
+                  className="relative grid items-center gap-8 sm:gap-10 lg:grid-cols-2 lg:gap-16 xl:gap-20"
                 >
                   <div
-                    className={`absolute left-0 top-8 hidden h-3 w-3 rounded-full border-2 border-expedition-gold bg-alpine-white md:left-8 md:block ${
-                      index % 2 === 0 ? "" : ""
-                    }`}
+                    className="absolute left-0 top-8 hidden h-3 w-3 rounded-full border-2 border-expedition-gold bg-alpine-white lg:left-4 lg:block xl:left-8"
                     aria-hidden="true"
                   />
 
@@ -85,23 +81,23 @@ export function JourneySection({ settings, chapters }: JourneySectionProps) {
                   <div
                     className={
                       chapter.imagePosition === "left"
-                        ? "order-1 lg:order-2 md:pl-16"
-                        : "md:pl-16"
+                        ? "order-1 lg:order-2 lg:pl-10 xl:pl-16"
+                        : "order-1 lg:pl-10 xl:pl-16"
                     }
                   >
-                    <span className="font-display text-4xl text-expedition-gold">
+                    <span className="font-display text-3xl text-expedition-gold sm:text-4xl">
                       {String(chapter.index).padStart(2, "0")}
                     </span>
                     <h3
                       id={index === 0 ? "journey-heading" : undefined}
-                      className="mt-4 font-display text-3xl text-slate-charcoal md:text-4xl lg:text-5xl"
+                      className="mt-3 font-display text-2xl text-slate-charcoal sm:mt-4 sm:text-3xl md:text-4xl lg:text-5xl"
                     >
                       {chapter.title}
                     </h3>
-                    <p className="mt-2 text-xs uppercase tracking-[0.25em] text-expedition-gold">
+                    <p className="mt-2 text-[10px] uppercase tracking-[0.25em] text-expedition-gold sm:text-xs">
                       {chapter.subheading}
                     </p>
-                    <p className="mt-6 leading-relaxed text-mountain-blue">
+                    <p className="mt-4 text-sm leading-relaxed text-mountain-blue sm:mt-6 sm:text-base">
                       {chapter.body}
                     </p>
                   </div>
@@ -112,7 +108,7 @@ export function JourneySection({ settings, chapters }: JourneySectionProps) {
         </div>
       </SectionShell>
 
-      <div className="relative overflow-hidden py-32">
+      <div className="relative overflow-hidden py-16 sm:py-20 md:py-24">
         <div className="absolute inset-0">
           <Image
             src={bgImage}
@@ -123,14 +119,14 @@ export function JourneySection({ settings, chapters }: JourneySectionProps) {
           />
           <div className="absolute inset-0 bg-alpine-white/80" />
         </div>
-        <div className="relative z-10 mx-auto max-w-4xl px-6 text-center md:px-12">
-          <span className="font-display text-6xl text-expedition-gold/30" aria-hidden="true">
+        <div className="relative z-10 mx-auto max-w-4xl px-5 text-center sm:px-8 md:px-12">
+          <span className="font-display text-5xl text-expedition-gold/30 sm:text-6xl" aria-hidden="true">
             &ldquo;
           </span>
-          <blockquote className="font-display text-2xl leading-relaxed text-slate-charcoal md:text-4xl lg:text-5xl">
+          <blockquote className="font-display text-xl leading-relaxed text-slate-charcoal sm:text-2xl md:text-4xl lg:text-5xl">
             {settings.journeyQuote}
           </blockquote>
-          <p className="mt-8 font-handwritten text-2xl text-expedition-gold">
+          <p className="mt-6 font-handwritten text-xl text-expedition-gold sm:mt-8 sm:text-2xl">
             — {settings.siteName}
           </p>
         </div>

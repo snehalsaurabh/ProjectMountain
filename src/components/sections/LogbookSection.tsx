@@ -53,10 +53,10 @@ export function LogbookSection({ entries }: LogbookSectionProps) {
           eyebrow="Logbook"
           title="Field notes from the ascent"
           subtitle="Personal stories, lessons, and memories from life above the clouds."
-          className="mb-20 md:pl-12"
+          className="mb-10 sm:mb-12 md:mb-16 md:pl-8"
         />
 
-        <div className="space-y-24 md:pl-12">
+        <div className="space-y-12 sm:space-y-16 md:space-y-20 md:pl-8">
           {entries.map((entry, index) => (
             <motion.article
               key={entry.slug}
@@ -65,7 +65,7 @@ export function LogbookSection({ entries }: LogbookSectionProps) {
               viewport={{ once: true, margin: "-10%" }}
               variants={variants}
               transition={{ delay: index * 0.05 }}
-              className="grid gap-12 lg:grid-cols-2 lg:gap-16"
+              className="grid gap-8 sm:gap-10 lg:grid-cols-2 lg:gap-16"
             >
               <div className="relative">
                 <div className="relative aspect-[4/3] overflow-hidden">
@@ -81,27 +81,27 @@ export function LogbookSection({ entries }: LogbookSectionProps) {
 
               <div className="relative">
                 <div
-                  className="absolute -left-4 top-0 bottom-0 w-px bg-border-light opacity-50"
+                  className="absolute -left-4 top-0 bottom-0 hidden w-px bg-border-light opacity-50 sm:block"
                   style={{
                     backgroundImage:
                       "repeating-linear-gradient(to bottom, transparent, transparent 8px, #e8e4de 8px, #e8e4de 9px)",
                   }}
                   aria-hidden="true"
                 />
-                <p className="text-xs uppercase tracking-[0.25em] text-expedition-gold">
+                <p className="text-[10px] uppercase tracking-[0.25em] text-expedition-gold sm:text-xs">
                   {entry.date}
                 </p>
-                <h3 className="mt-4 font-display text-3xl text-slate-charcoal md:text-4xl">
+                <h3 className="mt-3 font-display text-2xl text-slate-charcoal sm:mt-4 sm:text-3xl md:text-4xl">
                   {entry.title}
                 </h3>
-                <p className="mt-4 text-lg leading-relaxed text-mountain-blue">
+                <p className="mt-3 text-base leading-relaxed text-mountain-blue sm:mt-4 sm:text-lg">
                   {entry.excerpt}
                 </p>
-                <p className="mt-6 leading-relaxed text-mountain-blue">
+                <p className="mt-4 text-sm leading-relaxed text-mountain-blue sm:mt-6 sm:text-base">
                   {entry.body}
                 </p>
                 {entry.handwrittenNote && (
-                  <p className="mt-8 font-handwritten text-2xl text-expedition-gold">
+                  <p className="mt-6 font-handwritten text-xl text-expedition-gold sm:mt-8 sm:text-2xl">
                     {entry.handwrittenNote}
                   </p>
                 )}

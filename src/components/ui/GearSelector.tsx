@@ -16,17 +16,17 @@ export function GearSelector({ items, activeIndex, onSelect }: GearSelectorProps
   const activeItem = items[activeIndex];
 
   return (
-    <div className="grid gap-12 lg:grid-cols-[320px_1fr]">
-      <div className="space-y-2">
+    <div className="grid gap-8 sm:gap-10 lg:grid-cols-[280px_1fr] lg:gap-12 xl:grid-cols-[320px_1fr]">
+      <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-2 lg:mx-0 lg:block lg:space-y-2 lg:overflow-visible lg:px-0 lg:pb-0">
         {items.map((item, index) => (
           <button
             key={item.slug}
             type="button"
             onClick={() => onSelect(index)}
             className={cn(
-              "flex w-full items-center gap-4 rounded-lg p-4 text-left transition-all",
+              "flex w-[min(100%,18rem)] shrink-0 items-center gap-3 rounded-lg p-3 text-left transition-all sm:gap-4 sm:p-4 lg:w-full",
               index === activeIndex
-                ? "bg-snow-white shadow-sm"
+                ? "bg-snow-white shadow-sm ring-1 ring-expedition-gold/30 lg:ring-0 lg:border-l-2 lg:border-expedition-gold lg:pl-[14px]"
                 : "hover:bg-snow-white/50"
             )}
           >

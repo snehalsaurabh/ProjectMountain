@@ -48,9 +48,9 @@ export function SummitSection({ settings }: SummitSectionProps) {
     <SectionShell
       id="summit"
       ariaLabelledBy="summit-heading"
-      className="relative min-h-[90vh] overflow-hidden !py-0"
+      className="relative min-h-[60vh] overflow-hidden !py-0 sm:min-h-[70vh]"
     >
-      <div ref={sectionRef} className="relative min-h-[90vh]">
+      <div ref={sectionRef} className="relative min-h-[60vh] sm:min-h-[70vh]">
         <div className="absolute inset-0">
           <Image
             src={bgImage}
@@ -71,13 +71,13 @@ export function SummitSection({ settings }: SummitSectionProps) {
         <FogLayer intensity="light" />
         <WindParticles />
 
-        <div className="relative z-10 flex min-h-[90vh] flex-col items-center justify-center px-6 text-center">
+        <div className="relative z-10 flex min-h-[60vh] flex-col items-center justify-center px-5 text-center sm:min-h-[70vh] sm:px-8">
           <motion.p
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 1 }}
-            className="eyebrow mb-8"
+            className="eyebrow mb-6 sm:mb-8"
           >
             The Summit
           </motion.p>
@@ -88,7 +88,7 @@ export function SummitSection({ settings }: SummitSectionProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 1.2, delay: 0.2 }}
-            className="max-w-4xl font-display text-3xl leading-relaxed text-slate-charcoal md:text-5xl lg:text-6xl"
+            className="max-w-4xl font-display text-2xl leading-relaxed text-slate-charcoal sm:text-3xl md:text-5xl lg:text-6xl"
           >
             &ldquo;{settings.summitStatement}&rdquo;
           </motion.blockquote>
@@ -98,7 +98,7 @@ export function SummitSection({ settings }: SummitSectionProps) {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.6 }}
-            className="mt-10 font-handwritten text-2xl text-expedition-gold"
+            className="mt-8 font-handwritten text-xl text-expedition-gold sm:mt-10 sm:text-2xl"
           >
             — {settings.siteName}
           </motion.p>

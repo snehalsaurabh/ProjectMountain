@@ -96,8 +96,9 @@ export function HeroParallax({ imageSrc }: HeroParallaxProps) {
           sizes="100vw"
         />
       </div>
-      {/* <div className="absolute inset-0 bg-gradient-to-r from-alpine-white via-alpine-white/70 to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-t from-alpine-white/30 via-transparent to-transparent" /> */}
+      {/* Soft left wash so charcoal hero type stays legible without changing the photo */}
+      <div className="absolute inset-0 bg-gradient-to-r from-alpine-white/85 via-alpine-white/45 to-transparent md:from-alpine-white/75 md:via-alpine-white/35" />
+      <div className="absolute inset-0 bg-gradient-to-t from-alpine-white/40 via-transparent to-alpine-white/20" />
     </div>
   );
 }

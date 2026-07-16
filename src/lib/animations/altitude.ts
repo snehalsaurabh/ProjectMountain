@@ -5,18 +5,18 @@ export interface AltitudeMarker {
   altitude: number;
 }
 
+/** Visual rail markers aligned to the design system (landing + inner pages). */
 export const ALTITUDE_MARKERS: AltitudeMarker[] = [
-  { label: "Base Camp", shortLabel: "0M", minProgress: 0, altitude: 0 },
-  { label: "2,000M", shortLabel: "2,000M", minProgress: 0.2, altitude: 2000 },
-  { label: "4,000M", shortLabel: "4,000M", minProgress: 0.4, altitude: 4000 },
-  { label: "6,000M", shortLabel: "6,000M", minProgress: 0.6, altitude: 6000 },
-  { label: "8,000M", shortLabel: "8,000M", minProgress: 0.8, altitude: 8000 },
-  { label: "Summit", shortLabel: "SUMMIT", minProgress: 0.95, altitude: 8849 },
+  { label: "Base Camp", shortLabel: "0 M", minProgress: 0, altitude: 0 },
+  { label: "1,000M", shortLabel: "1,000 M", minProgress: 0.12, altitude: 1000 },
+  { label: "3,000M", shortLabel: "3,000 M", minProgress: 0.34, altitude: 3000 },
+  { label: "7,000M", shortLabel: "7,000 M", minProgress: 0.79, altitude: 7000 },
+  { label: "Summit", shortLabel: "SUMMIT", minProgress: 1, altitude: 8848 },
 ];
 
 export const CAMP_STAGES = ALTITUDE_MARKERS;
 
-const MAX_ALTITUDE = 8849;
+const MAX_ALTITUDE = 8848;
 
 export function getScrollProgress(): number {
   if (typeof window === "undefined") return 0;
