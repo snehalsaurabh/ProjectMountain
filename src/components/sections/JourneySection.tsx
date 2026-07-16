@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import type { JourneyChapter, SiteSettings } from "@/lib/content/types";
 import { SectionHero } from "@/components/ui/SectionHero";
@@ -47,7 +48,7 @@ export function JourneySection({ settings, chapters }: JourneySectionProps) {
             <div className="space-y-12 sm:space-y-16 md:space-y-20 lg:space-y-24">
               {chapters.map((chapter, index) => (
                 <motion.article
-                  key={chapter.index}
+                  key={chapter.slug}
                   initial="hidden"
                   whileInView="visible"
                   viewport={{ once: true, margin: "-10%" }}
@@ -67,15 +68,23 @@ export function JourneySection({ settings, chapters }: JourneySectionProps) {
                         : "order-2"
                     }
                   >
-                    <div className="relative aspect-[4/3] overflow-hidden">
+                    <Link
+                      href={`/journey/${chapter.slug}`}
+                      className="group relative block aspect-[4/3] overflow-hidden"
+                    >
                       <Image
                         src={chapter.image}
                         alt={chapter.title}
                         fill
-                        className="object-cover"
+                        className="object-cover transition-transform duration-700 group-hover:scale-105"
                         sizes="(max-width: 1024px) 100vw, 50vw"
                       />
-                    </div>
+                      <div className="absolute inset-0 flex items-center justify-center bg-slate-charcoal/0 transition-colors duration-300 group-hover:bg-slate-charcoal/25">
+                        <span className="rounded-full bg-snow-white/90 px-5 py-2.5 text-[10px] uppercase tracking-[0.2em] text-slate-charcoal opacity-0 transition-opacity duration-300 group-hover:opacity-100 sm:px-6 sm:py-3 sm:text-xs">
+                          Read Chapter
+                        </span>
+                      </div>
+                    </Link>
                   </div>
 
                   <div
@@ -92,14 +101,25 @@ export function JourneySection({ settings, chapters }: JourneySectionProps) {
                       id={index === 0 ? "journey-heading" : undefined}
                       className="mt-3 font-display text-2xl text-slate-charcoal sm:mt-4 sm:text-3xl md:text-4xl lg:text-5xl"
                     >
-                      {chapter.title}
+                      <Link
+                        href={`/journey/${chapter.slug}`}
+                        className="transition-colors hover:text-expedition-gold"
+                      >
+                        {chapter.title}
+                      </Link>
                     </h3>
                     <p className="mt-2 text-[10px] uppercase tracking-[0.25em] text-expedition-gold sm:text-xs">
                       {chapter.subheading}
                     </p>
                     <p className="mt-4 text-sm leading-relaxed text-mountain-blue sm:mt-6 sm:text-base">
-                      {chapter.body}
+                      {chapter.excerpt}
                     </p>
+                    <Link
+                      href={`/journey/${chapter.slug}`}
+                      className="mt-5 inline-block text-xs uppercase tracking-[0.2em] text-expedition-gold transition-colors hover:text-expedition-gold-light sm:mt-6"
+                    >
+                      Read full story →
+                    </Link>
                   </div>
                 </motion.article>
               ))}

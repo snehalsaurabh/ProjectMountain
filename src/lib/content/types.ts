@@ -53,11 +53,14 @@ export interface TimelineMilestone {
 }
 
 export interface JourneyChapter {
+  slug: string;
   index: number;
   title: string;
   subheading: string;
-  body: string;
+  excerpt: string;
+  story: string;
   image: string;
+  gallery: string[];
   imagePosition: "left" | "right";
 }
 
